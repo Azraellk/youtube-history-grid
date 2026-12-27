@@ -1,0 +1,35 @@
+name: Release
+
+# Publishes a release with a ready-to-load zip whenever the version in
+# manifest.json has no release yet. To ship an update, raise that version.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Zip the extension and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(jq -er .version manifest.json)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag is already released. Raise the version in manifest.json to publish a new one."
+            exit 0
+          fi
+          mkdir -p dist/youtube-history-grid
+          cp manifest.json history-grid.css README.md dist/youtube-history-grid/
+          (cd dist && zip -r youtube-history-grid.zip youtube-history-grid)
+          gh release create "$tag" dist/youtube-history-grid.zip \
+            --target "$GITHUB_SHA" \
+            --title "YouTube History Grid $tag" \
+            --notes "Download **youtube-history-grid.zip**, unzip it, then use **Load unpacked** in \`chrome://extensions\` (with Developer mode on) and choose the unzipped folder."

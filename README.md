@@ -10,7 +10,7 @@ Shows your YouTube watch history as a grid of cards, like the home page, instead
 
 Works in Helium, Chrome, Edge, Brave and other Chromium browsers.
 
-1. Download this repository (**Code > Download ZIP**) and unzip it, or clone it.
+1. Download [youtube-history-grid.zip](https://github.com/Azraellk/youtube-history-grid/releases/latest/download/youtube-history-grid.zip) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the folder that contains `manifest.json`.
 4. Open or reload <https://www.youtube.com/feed/history>.

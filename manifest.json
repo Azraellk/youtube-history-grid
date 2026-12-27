@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube History Grid",
+  "version": "1.0.0",
+  "description": "Shows your YouTube watch history as a grid, like the home page.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["history-grid.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

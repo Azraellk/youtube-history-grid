@@ -1,0 +1,112 @@
+/*
+ * Everything is scoped to ytd-browse[page-subtype="history"], so the rest of
+ * YouTube is untouched. The stylesheet loads on all YouTube pages because
+ * YouTube switches pages without reloading.
+ */
+
+/*
+ * YouTube pins the history controls (search, clear, pause) over the right side
+ * of the page. Put them in a row above the list so the grid gets the full width.
+ */
+ytd-browse[page-subtype="history"] ytd-two-column-browse-results-renderer {
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+ytd-browse[page-subtype="history"] ytd-two-column-browse-results-renderer > #secondary {
+  position: static !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  padding: 0 24px !important;
+}
+
+ytd-browse[page-subtype="history"] #secondary > ytd-browse-feed-actions-renderer {
+  width: 100% !important;
+  margin: 8px 0 !important;
+  padding: 0 !important;
+}
+
+ytd-browse[page-subtype="history"] #secondary > ytd-browse-feed-actions-renderer > #contents {
+  flex-flow: row wrap !important;
+  align-items: center !important;
+  gap: 0 8px !important;
+  width: 100% !important;
+}
+
+ytd-browse[page-subtype="history"] ytd-two-column-browse-results-renderer > #primary {
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  padding: 0 24px !important;
+}
+
+/* One grid per day. The day heading sits outside #contents, so it stays on top. */
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)) !important;
+  gap: 32px 16px !important;
+  align-items: start !important;
+}
+
+/* Shorts shelves, messages and loading spinners span the whole row. */
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > * {
+  grid-column: 1 / -1;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > yt-lockup-view-model,
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > ytd-video-renderer {
+  grid-column: auto;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Current video cards: thumbnail on top, text below. */
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > yt-lockup-view-model > div {
+  flex-direction: column !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > yt-lockup-view-model > div > a {
+  flex: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 0 12px !important;
+}
+
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > yt-lockup-view-model > div > a ~ div {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Older video cards, which YouTube still serves to some accounts. */
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > ytd-video-renderer > #dismissible {
+  flex-direction: column !important;
+}
+
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > ytd-video-renderer ytd-thumbnail {
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 0 12px !important;
+}
+
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > ytd-video-renderer .text-wrapper {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* The home page has no description snippets, so hide them here too. */
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > ytd-video-renderer #description-text,
+ytd-browse[page-subtype="history"] ytd-item-section-renderer > #contents > ytd-video-renderer .metadata-snippet-container {
+  display: none !important;
+}
